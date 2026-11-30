@@ -2,8 +2,6 @@
 
 *Personal Investment Dashboard · bursa de referință: London Stock Exchange (LSE)*
 
-Laboratorul păstrează cerințele de calitate din Laboratorul 2 și limita sistemului din Laboratorul 3. Toate schimbările față de ele sunt adunate în secțiunea 5.
-
 **Date de pornire**
 
 | Sursă | Valoare folosită |
