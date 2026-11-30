@@ -52,7 +52,7 @@ flowchart LR
     end
 
     user -->|"Uses the Dashboard"| web
-    collector -->|"Requests delayed market data with server credentials"| provider
+    collector -->|"Requests delayed market data"| provider
 ```
 
 | Container | Responsabilitate | De ce este necesar |
