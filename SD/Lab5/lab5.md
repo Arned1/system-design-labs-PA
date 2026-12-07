@@ -553,7 +553,7 @@ ok  stable operationIds: addToWatchlist, getHistory, getOverview, getPrice, getS
 ok  freshness is a plain string, not an enum
 ok  documented examples keep their null fields (nextCursor, price)
 ```
-
+(screenDinSwagger.png)
 
 **Comparat cu inventarul de endpoint-uri:** toate cele 9 operații apar sub căile versionate, cu `operationId` de mai sus; fiecare declară `bearerAuth`; `listStocks` are exemplele filtrat și gol; `getPrice` are exemplele `delayed`, `aged`, `closing` și `unavailable`; fiecare operație are un exemplu de eroare; nicio operație nu listează `422`.
 
