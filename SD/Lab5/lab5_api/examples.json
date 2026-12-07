@@ -1,0 +1,575 @@
+{
+  "GET /v1/overview 200": {
+    "gainers and losers": {
+      "gainers": [
+        {
+          "stockId": "a3d91f07-2c4e-4b8a-8f13-6e2d5c7b9a10",
+          "ticker": "AZN",
+          "name": "AstraZeneca plc",
+          "price": "11020.0",
+          "quoteUnit": "GBX",
+          "change": "130.0",
+          "changePercent": "1.19",
+          "freshness": "aged",
+          "providerTime": "2026-11-30T08:00:00Z"
+        },
+        {
+          "stockId": "5f0c3a2e-8b1d-4c6a-9e2f-1a7b3c9d4e01",
+          "ticker": "SHEL",
+          "name": "Shell plc",
+          "price": "2745.5",
+          "quoteUnit": "GBX",
+          "change": "14.5",
+          "changePercent": "0.53",
+          "freshness": "delayed",
+          "providerTime": "2026-11-30T08:15:00Z"
+        }
+      ],
+      "losers": [
+        {
+          "stockId": "b7a6d5c4-3e2f-4a1b-9c8d-7e6f5a4b3c43",
+          "ticker": "VOD",
+          "name": "Vodafone Group Plc",
+          "price": "71.2",
+          "quoteUnit": "GBX",
+          "change": "-1.4",
+          "changePercent": "-1.93",
+          "freshness": "delayed",
+          "providerTime": "2026-11-30T08:10:00Z"
+        },
+        {
+          "stockId": "e1f4a7c2-9b3d-4f60-b8e5-2a1c3d4e5f32",
+          "ticker": "BP.",
+          "name": "BP p.l.c.",
+          "price": "455.3",
+          "quoteUnit": "GBX",
+          "change": "-6.6",
+          "changePercent": "-1.43",
+          "freshness": "closing",
+          "providerTime": "2026-11-27T16:35:00Z"
+        }
+      ],
+      "computedAt": "2026-11-30T08:29:10Z"
+    }
+  },
+  "GET /v1/trending 200": {
+    "first page, more to follow": {
+      "stocks": [
+        {
+          "stockId": "a3d91f07-2c4e-4b8a-8f13-6e2d5c7b9a10",
+          "ticker": "AZN",
+          "name": "AstraZeneca plc",
+          "price": "11020.0",
+          "quoteUnit": "GBX",
+          "change": "130.0",
+          "changePercent": "1.19",
+          "freshness": "aged",
+          "providerTime": "2026-11-30T08:00:00Z"
+        }
+      ],
+      "nextCursor": "eyJrIjogWy0xLjE5LCAiQVpOIiwgImEzZDkxZjA3LTJjNGUtNGI4YS04ZjEzLTZlMmQ1YzdiOWExMCJdLCAicSI6ICI1YzFiYTExMCJ9"
+    },
+    "empty list": {
+      "stocks": [],
+      "nextCursor": null
+    }
+  },
+  "GET /v1/stocks 200": {
+    "filtered page": {
+      "stocks": [
+        {
+          "stockId": "e1f4a7c2-9b3d-4f60-b8e5-2a1c3d4e5f32",
+          "ticker": "BP.",
+          "name": "BP p.l.c.",
+          "sector": "Energy",
+          "indexGroup": "FTSE_100",
+          "quoteUnit": "GBX"
+        },
+        {
+          "stockId": "5f0c3a2e-8b1d-4c6a-9e2f-1a7b3c9d4e01",
+          "ticker": "SHEL",
+          "name": "Shell plc",
+          "sector": "Energy",
+          "indexGroup": "FTSE_100",
+          "quoteUnit": "GBX"
+        }
+      ],
+      "nextCursor": null
+    },
+    "empty page": {
+      "stocks": [],
+      "nextCursor": null
+    }
+  },
+  "GET /v1/stocks/{stockId} 200": {
+    "active Stock": {
+      "stockId": "5f0c3a2e-8b1d-4c6a-9e2f-1a7b3c9d4e01",
+      "ticker": "SHEL",
+      "name": "Shell plc",
+      "sector": "Energy",
+      "indexGroup": "FTSE_100",
+      "quoteUnit": "GBX",
+      "active": true,
+      "inWatchlist": false
+    },
+    "delisted Stock": {
+      "stockId": "d4c3b2a1-0f9e-4d8c-8b7a-6a5b4c3d2e76",
+      "ticker": "OLDX",
+      "name": "Example Delisted plc",
+      "sector": "Industrials",
+      "indexGroup": "FTSE_250",
+      "quoteUnit": "GBX",
+      "active": false,
+      "inWatchlist": false
+    }
+  },
+  "GET /v1/stocks/{stockId}/price 200": {
+    "delayed": {
+      "stockId": "5f0c3a2e-8b1d-4c6a-9e2f-1a7b3c9d4e01",
+      "price": "2745.5",
+      "quoteUnit": "GBX",
+      "change": "14.5",
+      "changePercent": "0.53",
+      "freshness": "delayed",
+      "providerTime": "2026-11-30T08:15:00Z"
+    },
+    "aged": {
+      "stockId": "a3d91f07-2c4e-4b8a-8f13-6e2d5c7b9a10",
+      "price": "11020.0",
+      "quoteUnit": "GBX",
+      "change": "130.0",
+      "changePercent": "1.19",
+      "freshness": "aged",
+      "providerTime": "2026-11-30T08:00:00Z"
+    },
+    "closing": {
+      "stockId": "e1f4a7c2-9b3d-4f60-b8e5-2a1c3d4e5f32",
+      "price": "455.3",
+      "quoteUnit": "GBX",
+      "change": "-6.6",
+      "changePercent": "-1.43",
+      "freshness": "closing",
+      "providerTime": "2026-11-27T16:35:00Z"
+    },
+    "unavailable": {
+      "stockId": "c8e2b4d1-7f3a-4e95-a1c6-0b9d8e7f6a21",
+      "price": null,
+      "quoteUnit": "GBX",
+      "change": null,
+      "changePercent": null,
+      "freshness": "unavailable",
+      "providerTime": null
+    }
+  },
+  "GET /v1/stocks/{stockId}/history 200": {
+    "1M daily points (shortened)": {
+      "stockId": "5f0c3a2e-8b1d-4c6a-9e2f-1a7b3c9d4e01",
+      "range": "1M",
+      "quoteUnit": "GBX",
+      "points": [
+        {
+          "tradingDate": "2026-11-18",
+          "closePrice": "2745.5"
+        },
+        {
+          "tradingDate": "2026-11-19",
+          "closePrice": "2745.5"
+        },
+        {
+          "tradingDate": "2026-11-20",
+          "closePrice": "2745.5"
+        }
+      ],
+      "missingRecentDays": 0
+    },
+    "no history yet": {
+      "stockId": "c8e2b4d1-7f3a-4e95-a1c6-0b9d8e7f6a21",
+      "range": "1M",
+      "quoteUnit": "GBX",
+      "points": [],
+      "missingRecentDays": 0
+    }
+  },
+  "GET /v1/watchlist 200": {
+    "empty Watchlist": {
+      "items": [],
+      "nextCursor": null
+    },
+    "one item": {
+      "items": [
+        {
+          "stockId": "5f0c3a2e-8b1d-4c6a-9e2f-1a7b3c9d4e01",
+          "ticker": "SHEL",
+          "name": "Shell plc",
+          "price": "2745.5",
+          "quoteUnit": "GBX",
+          "change": "14.5",
+          "changePercent": "0.53",
+          "freshness": "delayed",
+          "providerTime": "2026-11-30T08:15:00Z",
+          "addedAt": "2026-11-30T08:25:00Z",
+          "active": true
+        }
+      ],
+      "nextCursor": null
+    }
+  },
+  "PUT /v1/watchlist/items/{stockId} 201": {
+    "newly added": {
+      "stockId": "5f0c3a2e-8b1d-4c6a-9e2f-1a7b3c9d4e01",
+      "ticker": "SHEL",
+      "name": "Shell plc",
+      "price": "2745.5",
+      "quoteUnit": "GBX",
+      "change": "14.5",
+      "changePercent": "0.53",
+      "freshness": "delayed",
+      "providerTime": "2026-11-30T08:15:00Z",
+      "addedAt": "2026-11-30T08:25:00Z",
+      "active": true
+    }
+  },
+  "PUT /v1/watchlist/items/{stockId} 200": {
+    "already present": {
+      "stockId": "5f0c3a2e-8b1d-4c6a-9e2f-1a7b3c9d4e01",
+      "ticker": "SHEL",
+      "name": "Shell plc",
+      "price": "2745.5",
+      "quoteUnit": "GBX",
+      "change": "14.5",
+      "changePercent": "0.53",
+      "freshness": "delayed",
+      "providerTime": "2026-11-30T08:15:00Z",
+      "addedAt": "2026-11-30T08:25:00Z",
+      "active": true
+    }
+  },
+  "GET /v1/overview 401": {
+    "no token": {
+      "error": {
+        "code": "authentication_required",
+        "message": "Missing, expired or invalid token"
+      }
+    }
+  },
+  "GET /v1/overview 429": {
+    "rate limited": {
+      "error": {
+        "code": "rate_limited",
+        "message": "Too many requests, retry after the Retry-After time"
+      }
+    }
+  },
+  "GET /v1/overview 503": {
+    "unavailable": {
+      "error": {
+        "code": "service_unavailable",
+        "message": "The service cannot complete the request now"
+      }
+    }
+  },
+  "GET /v1/trending 401": {
+    "no token": {
+      "error": {
+        "code": "authentication_required",
+        "message": "Missing, expired or invalid token"
+      }
+    }
+  },
+  "GET /v1/trending 429": {
+    "rate limited": {
+      "error": {
+        "code": "rate_limited",
+        "message": "Too many requests, retry after the Retry-After time"
+      }
+    }
+  },
+  "GET /v1/trending 503": {
+    "unavailable": {
+      "error": {
+        "code": "service_unavailable",
+        "message": "The service cannot complete the request now"
+      }
+    }
+  },
+  "GET /v1/trending 400": {
+    "invalid_direction": {
+      "error": {
+        "code": "invalid_direction",
+        "message": "direction must be gainers or losers"
+      }
+    }
+  },
+  "GET /v1/stocks 401": {
+    "no token": {
+      "error": {
+        "code": "authentication_required",
+        "message": "Missing, expired or invalid token"
+      }
+    }
+  },
+  "GET /v1/stocks 429": {
+    "rate limited": {
+      "error": {
+        "code": "rate_limited",
+        "message": "Too many requests, retry after the Retry-After time"
+      }
+    }
+  },
+  "GET /v1/stocks 503": {
+    "unavailable": {
+      "error": {
+        "code": "service_unavailable",
+        "message": "The service cannot complete the request now"
+      }
+    }
+  },
+  "GET /v1/stocks 400": {
+    "invalid_query": {
+      "error": {
+        "code": "invalid_query",
+        "message": "q must be at most 100 characters"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId} 401": {
+    "no token": {
+      "error": {
+        "code": "authentication_required",
+        "message": "Missing, expired or invalid token"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId} 429": {
+    "rate limited": {
+      "error": {
+        "code": "rate_limited",
+        "message": "Too many requests, retry after the Retry-After time"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId} 503": {
+    "unavailable": {
+      "error": {
+        "code": "service_unavailable",
+        "message": "The service cannot complete the request now"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId} 400": {
+    "invalid_stock_id": {
+      "error": {
+        "code": "invalid_stock_id",
+        "message": "stockId must be a well-formed id"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId} 404": {
+    "unknown Stock": {
+      "error": {
+        "code": "stock_not_found",
+        "message": "No Stock exists with this id"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId}/price 401": {
+    "no token": {
+      "error": {
+        "code": "authentication_required",
+        "message": "Missing, expired or invalid token"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId}/price 429": {
+    "rate limited": {
+      "error": {
+        "code": "rate_limited",
+        "message": "Too many requests, retry after the Retry-After time"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId}/price 503": {
+    "unavailable": {
+      "error": {
+        "code": "service_unavailable",
+        "message": "The service cannot complete the request now"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId}/price 400": {
+    "invalid_stock_id": {
+      "error": {
+        "code": "invalid_stock_id",
+        "message": "stockId must be a well-formed id"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId}/price 404": {
+    "unknown Stock": {
+      "error": {
+        "code": "stock_not_found",
+        "message": "No Stock exists with this id"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId}/history 401": {
+    "no token": {
+      "error": {
+        "code": "authentication_required",
+        "message": "Missing, expired or invalid token"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId}/history 429": {
+    "rate limited": {
+      "error": {
+        "code": "rate_limited",
+        "message": "Too many requests, retry after the Retry-After time"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId}/history 503": {
+    "unavailable": {
+      "error": {
+        "code": "service_unavailable",
+        "message": "The service cannot complete the request now"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId}/history 400": {
+    "invalid_range": {
+      "error": {
+        "code": "invalid_range",
+        "message": "range must be 1M, 3M, 6M, 1Y or 5Y"
+      }
+    }
+  },
+  "GET /v1/stocks/{stockId}/history 404": {
+    "unknown Stock": {
+      "error": {
+        "code": "stock_not_found",
+        "message": "No Stock exists with this id"
+      }
+    }
+  },
+  "GET /v1/watchlist 401": {
+    "no token": {
+      "error": {
+        "code": "authentication_required",
+        "message": "Missing, expired or invalid token"
+      }
+    }
+  },
+  "GET /v1/watchlist 429": {
+    "rate limited": {
+      "error": {
+        "code": "rate_limited",
+        "message": "Too many requests, retry after the Retry-After time"
+      }
+    }
+  },
+  "GET /v1/watchlist 503": {
+    "unavailable": {
+      "error": {
+        "code": "service_unavailable",
+        "message": "The service cannot complete the request now"
+      }
+    }
+  },
+  "GET /v1/watchlist 400": {
+    "invalid_limit": {
+      "error": {
+        "code": "invalid_limit",
+        "message": "limit must be a whole number from 1 to 100"
+      }
+    }
+  },
+  "PUT /v1/watchlist/items/{stockId} 401": {
+    "no token": {
+      "error": {
+        "code": "authentication_required",
+        "message": "Missing, expired or invalid token"
+      }
+    }
+  },
+  "PUT /v1/watchlist/items/{stockId} 429": {
+    "rate limited": {
+      "error": {
+        "code": "rate_limited",
+        "message": "Too many requests, retry after the Retry-After time"
+      }
+    }
+  },
+  "PUT /v1/watchlist/items/{stockId} 503": {
+    "unavailable": {
+      "error": {
+        "code": "service_unavailable",
+        "message": "The service cannot complete the request now"
+      }
+    }
+  },
+  "PUT /v1/watchlist/items/{stockId} 400": {
+    "invalid_stock_id": {
+      "error": {
+        "code": "invalid_stock_id",
+        "message": "stockId must be a well-formed id"
+      }
+    }
+  },
+  "PUT /v1/watchlist/items/{stockId} 404": {
+    "unknown Stock": {
+      "error": {
+        "code": "stock_not_found",
+        "message": "No Stock exists with this id"
+      }
+    }
+  },
+  "PUT /v1/watchlist/items/{stockId} 409": {
+    "delisted Stock": {
+      "error": {
+        "code": "stock_inactive",
+        "message": "A delisted Stock cannot be added to a Watchlist"
+      }
+    }
+  },
+  "DELETE /v1/watchlist/items/{stockId} 401": {
+    "no token": {
+      "error": {
+        "code": "authentication_required",
+        "message": "Missing, expired or invalid token"
+      }
+    }
+  },
+  "DELETE /v1/watchlist/items/{stockId} 429": {
+    "rate limited": {
+      "error": {
+        "code": "rate_limited",
+        "message": "Too many requests, retry after the Retry-After time"
+      }
+    }
+  },
+  "DELETE /v1/watchlist/items/{stockId} 503": {
+    "unavailable": {
+      "error": {
+        "code": "service_unavailable",
+        "message": "The service cannot complete the request now"
+      }
+    }
+  },
+  "DELETE /v1/watchlist/items/{stockId} 400": {
+    "invalid_stock_id": {
+      "error": {
+        "code": "invalid_stock_id",
+        "message": "stockId must be a well-formed id"
+      }
+    }
+  },
+  "DELETE /v1/watchlist/items/{stockId} 404": {
+    "unknown Stock": {
+      "error": {
+        "code": "stock_not_found",
+        "message": "No Stock exists with this id"
+      }
+    }
+  }
+}
